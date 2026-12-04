@@ -1,0 +1,14 @@
+{
+  "dataset": "phase1_sample2",
+  "input_height": 448,
+  "input_width": 1024,
+  "embedding_dim": 128,
+  "epochs": 20,
+  "batch_size": 4,
+  "learning_rate": 0.0001,
+  "calibration_stride": 5,
+  "max_bank_images": 128,
+  "max_bank_patches": 131072,
+  "top_fraction": 0.01
+}
+
