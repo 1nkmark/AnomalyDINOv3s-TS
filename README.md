@@ -1,7 +1,7 @@
 # Trainable AnomalyDINO Distill
 
-This directory contains a trainable deployment variant of the current braid
-AnomalyDINO pipeline:
+This repository contains a trainable deployment variant of the AnomalyDINO
+pipeline:
 
 ```text
 frozen DINOv3 teacher (training only)
@@ -10,9 +10,9 @@ frozen DINOv3 teacher (training only)
     -> exact GPU L2 nearest-neighbour score
 ```
 
-The deployed model is the student. DINOv3 is never loaded during production
-inference, and the memory bank is capped by configuration so that different
-product styles have a predictable scoring cost.
+The deployed model is the student. DINOv3 is used only during distillation,
+and the memory bank is capped by configuration so that product styles have a
+predictable scoring cost.
 
 This is a **trainable AnomalyDINO variant**, not the original training-free
 method. Training uses normal (`label=normal`) images only. Defect images are
@@ -23,8 +23,8 @@ reserved for validation and test evaluation.
 - `src/`: teacher adapter, lightweight student, deterministic splits and GPU scoring.
 - `scripts/train_student.py`: distil the frozen DINOv3 teacher into the student.
 - `scripts/infer_benchmark.py`: build the capped bank, calibrate a validation threshold, evaluate and benchmark.
-- `docs/phase1-distill-commands.md`: server commands for the braid phase1 data.
+- `docs/phase1-distill-commands.md`: portable command templates.
 
-The code intentionally reuses the existing AnomalyDINO `manifest.jsonl` format,
-so it can consume `/data/jch/datasets/braid_defect/processed/anomalydino/phase1/phase1_sampleN`.
-
+The code reuses the AnomalyDINO `manifest.jsonl` format. Set paths through
+your own deployment configuration; no machine-specific paths are required by
+the code.
